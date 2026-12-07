@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Rivera — Digital Growth & Marketing Strategist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- =====================================================================
+       STYLES.CSS (Consolidated into single-file deliverable)
+       ===================================================================== -->
+  <style>
+    :root {
+      --bg-canvas: #f4f5f6;
+      --bg-surface: #ffffff;
+      --bg-dark: #111111;
+      --bg-dark-soft: #1d1e20;
+      --text-ink: #111111;
+      --text-muted: #5c6068;
+      --text-subtle: #888d96;
+      --accent-lime: #c5ff4d;
+      --accent-lime-hover: #b6f535;
+      --status-green: #22c55e;
+      --border-light: #e5e7eb;
+      --border-subtle: rgba(17, 17, 17, 0.08);
+      --shadow-sm: 0 4px 16px rgba(17, 17, 17, 0.04);
+      --shadow-md: 0 12px 32px rgba(17, 17, 17, 0.07);
+      --shadow-lg: 0 24px 48px rgba(17, 17, 17, 0.14);
+      --radius-card: 24px;
+      --radius-inner: 16px;
+      --radius-pill: 9999px;
+      --transition-fast: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Container & Section Spacing */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 48px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text-ink);
+    }
+
+    .section-subtitle {
+      margin-top: 12px;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+      min-height: 48px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-lime);
+      color: var(--text-ink);
+      box-shadow: 0 4px 14px rgba(197, 255, 77, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-lime-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(197, 255, 77, 0.45);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-ink);
+      border: 1.5px solid var(--border-light);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-ink);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =====================================================================
+       1. TOP NAVBAR
+       ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(244, 245, 246, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .navbar.scrolled {
+      border-bottom-color: var(--border-subtle);
+      background-color: rgba(244, 245, 246, 0.96);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--accent-lime);
+      color: var(--text-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(197, 255, 77, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-surface);
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      transition: color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-ink);
+      background-color: var(--bg-canvas);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-cta {
+      padding: 11px 22px;
+      min-height: 44px;
+      font-size: 0.9rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      align-items: center;
+      justify-content: center;
+      color: var(--text-ink);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 80px 0 auto 0;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 20px 24px 28px;
+      box-shadow: var(--shadow-lg);
+      z-index: 99;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer .nav-link {
+      display: block;
+      padding: 12px 16px;
+      font-size: 1rem;
+    }
+
+    /* =====================================================================
+       2. HERO SECTION
+       ===================================================================== */
+    .hero {
+      padding: 40px 0 76px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-portrait-wrap {
+      position: relative;
+      border-radius: var(--radius-card);
+      background: linear-gradient(145deg, #e7eaee 0%, #d8dce2 100%);
+      aspect-ratio: 4 / 4.45;
+      overflow: visible;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .hero-portrait-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Top-left Social Icons */
+    .hero-socials {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      display: flex;
+      gap: 8px;
+      z-index: 3;
+    }
+
+    .social-pill {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--text-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-subtle);
+      transition: transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .social-pill:hover {
+      background-color: var(--accent-lime);
+      transform: translateY(-2px);
+    }
+
+    /* Top-right Available Badge */
+    .availability-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      color: var(--text-ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--status-green);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45); }
+      70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    /* Bottom-right Dark Floating Card */
+    .hero-floating-card {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      z-index: 4;
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      padding: 18px 22px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      max-width: 270px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .floating-greeting {
+      font-size: 0.78rem;
+      color: #a3a8b3;
+      margin-bottom: 2px;
+    }
+
+    .floating-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .floating-role {
+      font-size: 0.8rem;
+      color: #c7ccd6;
+      margin-bottom: 12px;
+    }
+
+    .floating-reviews {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.08);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .stars-inline {
+      display: inline-flex;
+      gap: 2px;
+      color: var(--accent-lime);
+    }
+
+    /* Hero Content Right */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow span {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-lime);
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--text-ink);
+      margin-bottom: 22px;
+    }
+
+    .hero-title .highlight {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: 100%;
+      height: 12px;
+      background-color: var(--accent-lime);
+      z-index: -1;
+      border-radius: 6px;
+    }
+
+    .hero-bio {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    /* =====================================================================
+       3. SKILLS & EXPERTISE + TRUSTED BRANDS
+       ===================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .skill-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-card);
+      padding: 34px 30px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .icon-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background-color: var(--accent-lime);
+      color: var(--text-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .skill-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .skill-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* Trusted Brands Bar */
+    .trusted-bar {
+      margin-top: 56px;
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-card);
+      padding: 26px 36px;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .trusted-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .brand-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      flex: 1;
+    }
+
+    .brand-logo-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #6b7280;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      opacity: 0.72;
+      transition: opacity var(--transition-fast), color var(--transition-fast);
+      user-select: none;
+    }
+
+    .brand-logo-item:hover {
+      opacity: 1;
+      color: var(--text-ink);
+    }
+
+    /* =====================================================================
+       4. SELECTED WORKS
+       ===================================================================== */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .work-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .work-thumb {
+      position: relative;
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background-color: #e9ecef;
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .work-card:hover .work-thumb img {
+      transform: scale(1.04);
+    }
+
+    .work-category-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      z-index: 2;
+    }
+
+    .work-arrow-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--accent-lime);
+      color: var(--text-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .work-card:hover .work-arrow-btn {
+      transform: rotate(12deg) scale(1.06);
+      background-color: var(--accent-lime-hover);
+    }
+
+    .work-body {
+      padding: 22px 8px 8px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .work-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .work-meta strong {
+      color: var(--text-ink);
+      font-weight: 600;
+    }
+
+    .work-summary {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* =====================================================================
+       5. TESTIMONIALS CAROUSEL
+       ===================================================================== */
+    .testimonial-box {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-card);
+      padding: 56px 48px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      max-width: 880px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+
+    .testimonial-stars {
+      display: inline-flex;
+      gap: 6px;
+      background-color: var(--bg-dark);
+      color: var(--accent-lime);
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 24px;
+    }
+
+    .testimonial-content {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .testimonial-content.fading {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .testimonial-headline {
+      font-size: clamp(1.4rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      color: var(--text-ink);
+    }
+
+    .testimonial-copy {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 660px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .testimonial-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .testimonial-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-lime);
+    }
+
+    .author-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-ink);
+    }
+
+    .author-role {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .carousel-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .carousel-btn:hover {
+      background-color: var(--accent-lime);
+      border-color: var(--accent-lime);
+      transform: scale(1.06);
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background-color: #d1d5db;
+      transition: width var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .carousel-dot.active {
+      width: 28px;
+      background-color: var(--text-ink);
+    }
+
+    /* =====================================================================
+       6. BY THE NUMBERS
+       ===================================================================== */
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .number-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-card);
+      padding: 34px 32px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+      transition: transform var(--transition-smooth);
+    }
+
+    .number-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .number-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stat-value {
+      font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--text-ink);
+    }
+
+    .stat-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--accent-lime);
+      color: var(--text-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-label {
+      margin-top: 22px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       7. QUESTION & ANSWER (FAQ ACCORDION)
+       ===================================================================== */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background-color: var(--bg-surface);
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color var(--transition-fast);
+    }
+
+    .faq-item.open {
+      border-color: rgba(17, 17, 17, 0.22);
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 28px;
+      text-align: left;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .faq-toggle-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .faq-item.open .faq-toggle-icon {
+      transform: rotate(45deg);
+      background-color: var(--accent-lime);
+      color: var(--text-ink);
+    }
+
+    .faq-answer-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-answer {
+      padding: 0 28px 26px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    /* =====================================================================
+       8. CONTACT SECTION & FOOTER
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 44px;
+      align-items: stretch;
+    }
+
+    .contact-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-heading {
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .contact-helper {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .contact-portrait-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .contact-portrait-inner {
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      aspect-ratio: 4 / 3.4;
+      position: relative;
+    }
+
+    .contact-portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .contact-portrait-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background-color: rgba(17, 17, 17, 0.9);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-form-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-card);
+      padding: 38px 36px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-ink);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-light);
+      background-color: var(--bg-canvas);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-ink);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--text-ink);
+      background-color: var(--bg-surface);
+    }
+
+    .form-control.invalid {
+      border-color: #ef4444;
+    }
+
+    textarea.form-control {
+      min-height: 124px;
+      resize: vertical;
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: #ef4444;
+      min-height: 16px;
+    }
+
+    .form-status {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.success {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: rgba(197, 255, 77, 0.35);
+      border: 1px solid var(--accent-lime);
+      color: var(--text-ink);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 36px 0 44px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-copy {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-ink);
+    }
+
+    /* =====================================================================
+       PROJECT CASE STUDY MODAL
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 17, 17, 0.6);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-card);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: background-color var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      background-color: var(--accent-lime);
+    }
+
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-inner);
+      object-fit: cover;
+      margin-bottom: 22px;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background-color: var(--accent-lime);
+      color: var(--text-ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .modal-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .modal-results {
+      background-color: var(--bg-canvas);
+      border-radius: var(--radius-inner);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .modal-results h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .modal-results ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-results li {
+      font-size: 0.9rem;
+      color: var(--text-ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-results li::before {
+      content: '✓';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--accent-lime);
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+       ===================================================================== */
+    @media (max-width: 992px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-portrait-wrap {
+        max-width: 500px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .skills-grid,
+      .numbers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .section {
+        padding: 64px 0;
+      }
+
+      .skills-grid,
+      .works-grid,
+      .numbers-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-floating-card {
+        right: 12px;
+        bottom: 12px;
+        padding: 14px 16px;
+        max-width: 230px;
+      }
+
+      .availability-badge {
+        top: 12px;
+        right: 12px;
+        padding: 7px 12px;
+        font-size: 0.75rem;
+      }
+
+      .hero-socials {
+        top: 12px;
+        left: 12px;
+        gap: 6px;
+      }
+
+      .social-pill {
+        width: 36px;
+        height: 36px;
+      }
+
+      .testimonial-box {
+        padding: 36px 22px;
+      }
+
+      .contact-form-card {
+        padding: 26px 20px;
+      }
+
+      .trusted-bar {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. TOP NAVBAR
+       ===================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="Alex Rivera Home">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span>Rivera.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#skills" class="nav-link">My Skills</a>
+        <a href="#works" class="nav-link">Works</a>
+        <a href="#testimonials" class="nav-link">Testimonial</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary nav-cta">Contact</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#skills" class="nav-link">My Skills</a>
+      <a href="#works" class="nav-link">Works</a>
+      <a href="#testimonials" class="nav-link">Testimonial</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#contact" class="btn btn-primary" style="margin-top: 8px;">Contact Me</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION
+         ===================================================================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <!-- Left Column: Portrait Frame + Floating Overlays -->
+        <div class="hero-portrait-wrap">
+          <div class="hero-portrait-frame">
+            <img id="heroPortraitImg" alt="Portrait of Alex Rivera, Digital Growth Strategist" />
+          </div>
+
+          <!-- Top-left Social Icons -->
+          <div class="hero-socials">
+            <a href="#contact" class="social-pill" aria-label="Facebook" title="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="social-pill" aria-label="Instagram" title="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#contact" class="social-pill" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Top-right Available Badge -->
+          <div class="availability-badge">
+            <span class="pulse-dot"></span>
+            <span>Available for hire</span>
+          </div>
+
+          <!-- Bottom-right Dark Floating Card -->
+          <div class="hero-floating-card">
+            <p class="floating-greeting">Hello, I'm</p>
+            <p class="floating-name">Alex Rivera</p>
+            <p class="floating-role">Digital Growth &amp; Marketing Lead</p>
+            <div class="floating-reviews">
+              <span class="stars-inline" aria-label="5 out of 5 stars">
+                ★★★★★
+              </span>
+              <span>100+ Good Reviews</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Headline, Bio & CTAs -->
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span></span>
+            Performance-First Digital Strategy
+          </div>
+          <h1 class="hero-title">
+            Targeted Digital <span class="highlight">Solutions</span> to Win the Market
+          </h1>
+          <p class="hero-bio">
+            I partner with ambitious founders and growing brands to architect high-converting funnels, data-backed social campaigns, and lifecycle retention systems that turn attention into measurable revenue.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#contact" class="btn btn-primary">
+              <span>Get Started</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#works" class="btn btn-secondary">View Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. MY SKILLS AND EXPERTISE + TRUSTED BRANDS
+         ===================================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">My Skills and Expertise</h2>
+          <p class="section-subtitle">
+            Full-funnel marketing frameworks engineered to scale customer acquisition and brand authority.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Skill 1 -->
+          <article class="skill-card">
+            <div class="icon-badge">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </div>
+            <h3>Social Media</h3>
+            <p>
+              High-engagement organic storytelling and paid social acquisition across LinkedIn, Meta, and TikTok built to compound reach and qualified leads.
+            </p>
+          </article>
+
+          <!-- Skill 2 -->
+          <article class="skill-card">
+            <div class="icon-badge">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+            </div>
+            <h3>Marketing Plan</h3>
+            <p>
+              End-to-end go-to-market roadmaps, competitive positioning, and budget allocation strategies tailored to hit aggressive quarterly revenue targets.
+            </p>
+          </article>
+
+          <!-- Skill 3 -->
+          <article class="skill-card">
+            <div class="icon-badge">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <h3>Email Marketing</h3>
+            <p>
+              Automated lifecycle flows, behavioral segmentation, and high-converting newsletter ecosystems that maximize customer lifetime value.
+            </p>
+          </article>
+        </div>
+
+        <!-- Trusted Brands Bar -->
+        <div class="trusted-bar">
+          <span class="trusted-label">Trusted by brands :</span>
+          <div class="brand-logos">
+            <div class="brand-logo-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/></svg>
+              <span>Kinetix</span>
+            </div>
+            <div class="brand-logo-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 22 20 2 20"/></svg>
+              <span>Veloce Labs</span>
+            </div>
+            <div class="brand-logo-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+              <span>Northstar</span>
+            </div>
+            <div class="brand-logo-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v4H4zm0 6h10v4H4zm0 6h16v4H4z"/></svg>
+              <span>Stackline</span>
+            </div>
+            <div class="brand-logo-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span>AetherPay</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SELECTED WORKS
+         ===================================================================== -->
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Selected Works</h2>
+          <p class="section-subtitle">
+            This is a list of some of the recent projects i worked on
+          </p>
+        </div>
+
+        <div class="works-grid" id="worksGrid">
+          <!-- Cards populated cleanly via script.js with SVG artwork & modal triggers -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. TESTIMONIALS CAROUSEL
+         ===================================================================== -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="testimonial-box" aria-live="polite">
+          <div class="testimonial-stars" aria-label="5 Star Rating">
+            ★★★★★
+          </div>
+
+          <div class="testimonial-content" id="testimonialContent">
+            <h3 class="testimonial-headline" id="testimonialQuote">
+              "Alex transformed our acquisition pipeline in under 90 days."
+            </h3>
+            <p class="testimonial-copy" id="testimonialBody">
+              Before working together, our paid social spend was plateauing. Alex rebuilt our entire funnel, launched targeted creative testing, and cut our customer acquisition cost by 42% while doubling qualified demos.
+            </p>
+            <div class="testimonial-author">
+              <img class="testimonial-avatar" id="testimonialAvatar" alt="Client portrait" />
+              <div>
+                <div class="author-name" id="testimonialName">Elena Vance</div>
+                <div class="author-role" id="testimonialRole">VP of Growth, Kinetix Cloud</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="prevTestimonial" aria-label="Previous testimonial">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <button class="carousel-btn" id="nextTestimonial" aria-label="Next testimonial">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. BY THE NUMBERS
+         ===================================================================== -->
+    <section class="section" id="numbers">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">By the Numbers</h2>
+          <p class="section-subtitle">
+            Consistent execution backed by transparent metrics and long-term client partnerships.
+          </p>
+        </div>
+
+        <div class="numbers-grid">
+          <div class="number-card">
+            <div class="number-card-top">
+              <span class="stat-value">12</span>
+              <span class="stat-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </span>
+            </div>
+            <p class="stat-label">Years of Experience</p>
+          </div>
+
+          <div class="number-card">
+            <div class="number-card-top">
+              <span class="stat-value">50+</span>
+              <span class="stat-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </span>
+            </div>
+            <p class="stat-label">Project Complete</p>
+          </div>
+
+          <div class="number-card">
+            <div class="number-card-top">
+              <span class="stat-value">99%</span>
+              <span class="stat-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </span>
+            </div>
+            <p class="stat-label">Client Satisfied</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. QUESTION & ANSWER (FAQ ACCORDION)
+         ===================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Question &amp; Answer</h2>
+          <p class="section-subtitle">
+            Answers to common questions about workflow, timelines, and engagement models.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item open">
+            <button class="faq-question" aria-expanded="true">
+              <span>How do we kick off a new marketing or growth project?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-wrap" style="max-height: 220px;">
+              <p class="faq-answer">
+                Every engagement begins with a 30-minute discovery audit where we review your current analytics, funnel bottlenecks, and revenue goals. Within 48 hours, you receive a tailored 90-day roadmap with clear deliverables and KPIs.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Do you work on one-off campaigns or ongoing retainers?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-wrap">
+              <p class="faq-answer">
+                Both options are available. You can book a fixed-scope sprint (such as a product launch plan or email automation buildout) or partner on a monthly growth retainer for continuous campaign optimization and reporting.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How long does it take to see measurable results?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-wrap">
+              <p class="faq-answer">
+                Paid social and email lifecycle improvements typically produce measurable lift within the first 2 to 4 weeks, while organic positioning and full-funnel compounding gains build steadily across days 30 to 90.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What industries and company stages do you specialize in?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-wrap">
+              <p class="faq-answer">
+                I primarily work with Seed-to-Series B SaaS startups, modern D2C e-commerce brands, and B2B service firms looking to establish repeatable customer acquisition systems.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. CONTACT SECTION
+         ===================================================================== -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <!-- Left Column -->
+        <div class="contact-left">
+          <div>
+            <h2 class="contact-heading">Need Assistance?<br />Let's Do it!</h2>
+            <p class="contact-helper">
+              Have a project in mind or want to unlock your next stage of digital growth? Fill out the form and I will respond within one business day.
+            </p>
+          </div>
+
+          <div class="contact-portrait-card">
+            <div class="contact-portrait-inner">
+              <img id="contactPortraitImg" alt="Alex Rivera working on strategy" />
+              <div class="contact-portrait-tag">
+                <span class="pulse-dot"></span>
+                <span>Direct Strategy Consultation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contact Form -->
+        <div class="contact-form-card">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Name *</label>
+                <input class="form-control" type="text" id="name" name="name" placeholder="Jane Cooper" required />
+                <span class="field-error" id="error-name"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email *</label>
+                <input class="form-control" type="email" id="email" name="email" placeholder="jane@company.com" required />
+                <span class="field-error" id="error-email"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="number">Number</label>
+                <input class="form-control" type="tel" id="number" name="number" placeholder="+1 (555) 234-5678" />
+                <span class="field-error" id="error-number"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="subject">Subject *</label>
+                <input class="form-control" type="text" id="subject" name="subject" placeholder="Growth Strategy Inquiry" required />
+                <span class="field-error" id="error-subject"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="messages">Messages *</label>
+              <textarea class="form-control" id="messages" name="messages" placeholder="Tell me about your goals, timeline, and current challenges..." required></textarea>
+              <span class="field-error" id="error-messages"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <span>Send Message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <div class="form-status" id="formStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER BAR
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Alex Rivera Studio. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#skills">Skills</a>
+        <a href="#works">Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Privacy &amp; Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       PROJECT DETAIL MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img class="modal-img" id="modalImg" alt="Project preview" />
+      <span class="modal-badge" id="modalCategory">Social Media</span>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <div class="modal-meta">
+        <span><strong>Client:</strong> <span id="modalClient"></span></span>
+        <span><strong>Timeline:</strong> <span id="modalTimeline"></span></span>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-results">
+        <h4>Key Campaign Outcomes</h4>
+        <ul id="modalOutcomes"></ul>
+      </div>
+      <a href="#contact" class="btn btn-primary" id="modalCtaBtn" style="width: 100%;">Start a Similar Project</a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT.JS (Consolidated into single-file deliverable)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. SVG DATA URI GENERATOR (Zero external image dependencies)
+         ------------------------------------------------------------------- */
+      function svgToDataUri(svgString) {
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgString.trim());
+      }
+
+      // Stylized, crisp vector portrait artwork for Hero & Contact cards
+      const heroPortraitSvg = svgToDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e9ecef"/>
+              <stop offset="100%" stop-color="#cfd5dd"/>
+            </linearGradient>
+            <linearGradient id="jacketGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1f2329"/>
+              <stop offset="100%" stop-color="#111111"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="680" fill="url(#bgGrad)"/>
+          <circle cx="470" cy="170" r="140" fill="#c5ff4d" opacity="0.45"/>
+          <circle cx="130" cy="490" r="170" fill="#ffffff" opacity="0.5"/>
+          <!-- Shoulders / Blazer -->
+          <path d="M110 680 C115 530, 195 475, 300 475 C405 475, 485 530, 490 680 Z" fill="url(#jacketGrad)"/>
+          <!-- Inner Shirt -->
+          <path d="M245 475 L300 585 L355 475 Z" fill="#f4f5f6"/>
+          <path d="M275 475 L300 520 L325 475 Z" fill="#c5ff4d"/>
+          <!-- Neck -->
+          <rect x="266" y="390" width="68" height="98" rx="28" fill="#d99b78"/>
+          <!-- Head -->
+          <rect x="216" y="210" width="168" height="210" rx="82" fill="#e5a987"/>
+          <!-- Hair -->
+          <path d="M210 285 C205 185, 255 155, 315 162 C370 168, 395 215, 388 282 C380 235, 350 218, 305 220 C255 222, 224 242, 210 285 Z" fill="#18191c"/>
+          <!-- Minimalist Glasses -->
+          <rect x="236" y="286" width="52" height="34" rx="10" fill="none" stroke="#111111" stroke-width="5"/>
+          <rect x="312" y="286" width="52" height="34" rx="10" fill="none" stroke="#111111" stroke-width="5"/>
+          <line x1="288" y1="301" x2="312" y2="301" stroke="#111111" stroke-width="5"/>
+          <!-- Eyes & Smile -->
+          <circle cx="262" cy="303" r="4.5" fill="#111111"/>
+          <circle cx="338" cy="303" r="4.5" fill="#111111"/>
+          <path d="M276 356 Q300 374 324 356" fill="none" stroke="#8c4f38" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      `);
+
+      const contactPortraitSvg = svgToDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+          <rect width="640" height="520" fill="#16181c"/>
+          <circle cx="520" cy="95" r="110" fill="#c5ff4d" opacity="0.2"/>
+          <!-- Analytics Dashboard Graphic -->
+          <rect x="48" y="54" width="544" height="412" rx="24" fill="#21242b" stroke="#323640" stroke-width="2"/>
+          <circle cx="84" cy="88" r="7" fill="#ff5f56"/>
+          <circle cx="108" cy="88" r="7" fill="#ffbd2e"/>
+          <circle cx="132" cy="88" r="7" fill="#27c93f"/>
+          <rect x="84" y="130" width="210" height="22" rx="11" fill="#c5ff4d"/>
+          <rect x="84" y="168" width="150" height="14" rx="7" fill="#4b5160"/>
+          <!-- Growth Bars -->
+          <rect x="84" y="340" width="54" height="86" rx="12" fill="#323640"/>
+          <rect x="160" y="300" width="54" height="126" rx="12" fill="#323640"/>
+          <rect x="236" y="265" width="54" height="161" rx="12" fill="#464c5a"/>
+          <rect x="312" y="220" width="54" height="206" rx="12" fill="#687082"/>
+          <rect x="388" y="185" width="54" height="241" rx="12" fill="#c5ff4d"/>
+          <rect x="464" y="145" width="54" height="281" rx="12" fill="#c5ff4d"/>
+          <!-- Trend Line -->
+          <path d="M110 320 L186 280 L262 245 L338 200 L414 165 L490 122" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="490" cy="122" r="9" fill="#c5ff4d" stroke="#111111" stroke-width="3"/>
+        </svg>
+      `);
+
+      document.getElementById('heroPortraitImg').src = heroPortraitSvg;
+      document.getElementById('contactPortraitImg').src = contactPortraitSvg;
+
+      /* -------------------------------------------------------------------
+         2. SELECTED WORKS DATA & INTERACTIVE MODAL
+         ------------------------------------------------------------------- */
+      const projects = [
+        {
+          id: 'kinetix-growth',
+          category: 'Marketing Plan',
+          title: 'Full-Funnel SaaS Launch & Pipeline Acceleration',
+          client: 'Kinetix Cloud Inc.',
+          timeline: '3 Months (Q1 2026)',
+          summary: 'Redesigned B2B product positioning, outbound LinkedIn demand engine, and interactive ROI landing pages to scale enterprise demo bookings.',
+          outcomes: [
+            'Increased qualified enterprise demo requests by +148% in 90 days',
+            'Reduced blended Customer Acquisition Cost (CAC) by 42%',
+            'Generated $1.4M in net-new attributed sales pipeline'
+          ],
+          image: svgToDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+              <rect width="800" height="500" fill="#141619"/>
+              <circle cx="660" cy="110" r="180" fill="#c5ff4d" opacity="0.18"/>
+              <rect x="70" y="75" width="660" height="350" rx="26" fill="#1f2228" stroke="#313640" stroke-width="2"/>
+              <rect x="115" y="125" width="180" height="24" rx="12" fill="#c5ff4d"/>
+              <rect x="115" y="168" width="310" height="16" rx="8" fill="#525866"/>
+              <rect x="115" y="235" width="175" height="140" rx="18" fill="#282c34"/>
+              <text x="140" y="298" fill="#c5ff4d" font-family="Inter, sans-serif" font-size="38" font-weight="800">+148%</text>
+              <text x="140" y="334" fill="#9ca3af" font-family="Inter, sans-serif" font-size="16">Demo Velocity</text>
+              <rect x="315" y="235" width="365" height="140" rx="18" fill="#282c34"/>
+              <path d="M345 340 Q420 325 470 285 T645 255" fill="none" stroke="#c5ff4d" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          `)
+        },
+        {
+          id: 'veloce-social',
+          category: 'Social Media',
+          title: 'Creator-Led Paid Social & Community Engine',
+          client: 'Veloce Mobility',
+          timeline: '4 Months (2025)',
+          summary: 'Built an authentic short-form video creative system across TikTok and Instagram Reels paired with granular retargeting cohorts.',
+          outcomes: [
+            'Achieved 4.6x Return on Ad Spend (ROAS) across cold prospecting',
+            'Scaled organic community following from 12K to 88K subscribers',
+            'Produced 45 modular ad creatives with 38% higher thumb-stop rate'
+          ],
+          image: svgToDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+              <rect width="800" height="500" fill="#e8ecef"/>
+              <circle cx="170" cy="120" r="150" fill="#c5ff4d" opacity="0.65"/>
+              <rect x="130" y="65" width="230" height="370" rx="32" fill="#111111"/>
+              <rect x="150" y="95" width="190" height="230" rx="18" fill="#262930"/>
+              <polygon points="230,185 230,235 272,210" fill="#c5ff4d"/>
+              <rect x="150" y="345" width="120" height="14" rx="7" fill="#ffffff"/>
+              <rect x="150" y="370" width="160" height="12" rx="6" fill="#6b7280"/>
+              <rect x="405" y="110" width="275" height="125" rx="24" fill="#ffffff"/>
+              <text x="435" y="168" fill="#111111" font-family="Inter, sans-serif" font-size="36" font-weight="800">4.6x ROAS</text>
+              <text x="435" y="202" fill="#5c6068" font-family="Inter, sans-serif" font-size="16">Paid Social Scaling</text>
+              <rect x="405" y="260" width="275" height="125" rx="24" fill="#111111"/>
+              <text x="435" y="318" fill="#c5ff4d" font-family="Inter, sans-serif" font-size="36" font-weight="800">3.2M+</text>
+              <text x="435" y="352" fill="#d1d5db" font-family="Inter, sans-serif" font-size="16">Organic Campaign Views</text>
+            </svg>
+          `)
+        },
+        {
+          id: 'northstar-email',
+          category: 'Email Marketing',
+          title: 'Automated Lifecycle & Retention Flow Architecture',
+          client: 'Northstar Commerce',
+          timeline: '6 Weeks (2025)',
+          summary: 'Overhauled welcome, post-purchase, and win-back email sequences using behavioral triggers and dynamic product recommendations.',
+          outcomes: [
+            'Lifted email-attributed revenue from 14% to 34% of total store sales',
+            'Boosted repeat 60-day customer purchase rate by 29%',
+            'Maintained an average 48.5% open rate across automated flows'
+          ],
+          image: svgToDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+              <rect width="800" height="500" fill="#1c1f24"/>
+              <rect x="95" y="80" width="610" height="340" rx="28" fill="#ffffff"/>
+              <rect x="135" y="120" width="530" height="72" rx="16" fill="#f4f5f6"/>
+              <circle cx="175" cy="156" r="18" fill="#c5ff4d"/>
+              <rect x="210" y="144" width="210" height="12" rx="6" fill="#111111"/>
+              <rect x="210" y="164" width="140" height="10" rx="5" fill="#6b7280"/>
+              <rect x="550" y="140" width="90" height="32" rx="16" fill="#111111"/>
+              <text x="568" y="161" fill="#c5ff4d" font-family="Inter, sans-serif" font-size="14" font-weight="700">48.5% OR</text>
+              <rect x="135" y="216" width="250" height="164" rx="20" fill="#111111"/>
+              <text x="162" y="285" fill="#c5ff4d" font-family="Inter, sans-serif" font-size="40" font-weight="800">34%</text>
+              <text x="162" y="322" fill="#ffffff" font-family="Inter, sans-serif" font-size="16">Revenue from Email</text>
+              <rect x="415" y="216" width="250" height="164" rx="20" fill="#c5ff4d"/>
+              <text x="442" y="285" fill="#111111" font-family="Inter, sans-serif" font-size="40" font-weight="800">+29%</text>
+              <text x="442" y="322" fill="#111111" font-family="Inter, sans-serif" font-size="16" font-weight="600">Repeat Order Rate</text>
+            </svg>
+          `)
+        },
+        {
+          id: 'aetherpay-rebrand',
+          category: 'Marketing Plan',
+          title: 'Fintech Market Expansion & GTM Playbook',
+          client: 'AetherPay Global',
+          timeline: '10 Weeks (2025)',
+          summary: 'Crafted multi-region go-to-market messaging, partner co-marketing kits, and conversion-focused product pages for European expansion.',
+          outcomes: [
+            'Onboarded 2,400+ merchant accounts in the first 60 days post-launch',
+            'Improved landing page signup conversion from 2.1% to 5.4%',
+            'Secured 18 strategic fintech ecosystem channel partnerships'
+          ],
+          image: svgToDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+              <rect width="800" height="500" fill="#dfe4ea"/>
+              <circle cx="620" cy="390" r="190" fill="#c5ff4d" opacity="0.55"/>
+              <rect x="85" y="80" width="630" height="340" rx="28" fill="#111111"/>
+              <circle cx="540" cy="250" r="110" fill="none" stroke="#c5ff4d" stroke-width="3" stroke-dasharray="10 8"/>
+              <circle cx="540" cy="250" r="65" fill="#c5ff4d" opacity="0.22"/>
+              <circle cx="540" cy="250" r="14" fill="#c5ff4d"/>
+              <rect x="130" y="130" width="150" height="28" rx="14" fill="#c5ff4d"/>
+              <text x="152" y="149" fill="#111111" font-family="Inter, sans-serif" font-size="14" font-weight="800">EU EXPANSION</text>
+              <text x="130" y="230" fill="#ffffff" font-family="Inter, sans-serif" font-size="42" font-weight="800">5.4% CVR</text>
+              <text x="130" y="268" fill="#9ca3af" font-family="Inter, sans-serif" font-size="17">2,400+ New Merchants</text>
+              <rect x="130" y="315" width="230" height="48" rx="24" fill="#23272f"/>
+              <text x="158" y="344" fill="#c5ff4d" font-family="Inter, sans-serif" font-size="15" font-weight="600">18 Channel Partners</text>
+            </svg>
+          `)
+        }
+      ];
+
+      const worksGrid = document.getElementById('worksGrid');
+      const modal = document.getElementById('projectModal');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalCtaBtn = document.getElementById('modalCtaBtn');
+
+      projects.forEach((project) => {
+        const card = document.createElement('article');
+        card.className = 'work-card';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Open case study: ${project.title}`);
+
+        card.innerHTML = `
+          <div class="work-thumb">
+            <span class="work-category-pill">${project.category}</span>
+            <button type="button" class="work-arrow-btn" aria-label="View details for ${project.title}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </button>
+            <img src="${project.image}" alt="${project.title}" />
+          </div>
+          <div class="work-body">
+            <h3 class="work-title">${project.title}</h3>
+            <div class="work-meta">
+              <span><strong>Client:</strong> ${project.client}</span>
+              <span><strong>Timeline:</strong> ${project.timeline}</span>
+            </div>
+            <p class="work-summary">${project.summary}</p>
+          </div>
+        `;
+
+        const openModal = () => {
+          document.getElementById('modalImg').src = project.image;
+          document.getElementById('modalCategory').textContent = project.category;
+          document.getElementById('modalTitle').textContent = project.title;
+          document.getElementById('modalClient').textContent = project.client;
+          document.getElementById('modalTimeline').textContent = project.timeline;
+          document.getElementById('modalDesc').textContent = project.summary;
+
+          const outcomesEl = document.getElementById('modalOutcomes');
+          outcomesEl.innerHTML = project.outcomes.map((item) => `<li>${item}</li>`).join('');
+
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        };
+
+        card.addEventListener('click', openModal);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal();
+          }
+        });
+
+        worksGrid.appendChild(card);
+      });
+
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalCtaBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+
+      /* -------------------------------------------------------------------
+         3. TESTIMONIALS CAROUSEL
+         ------------------------------------------------------------------- */
+      function createAvatarSvg(bgColor, hairColor, skinColor) {
+        return svgToDataUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+            <rect width="120" height="120" fill="${bgColor}"/>
+            <circle cx="60" cy="48" r="22" fill="${skinColor}"/>
+            <path d="M38 46 C38 24, 82 24, 82 46 C76 34, 44 34, 38 46 Z" fill="${hairColor}"/>
+            <path d="M22 120 C24 88, 96 88, 98 120 Z" fill="#111111"/>
+          </svg>
+        `);
+      }
+
+      const testimonials = [
+        {
+          quote: '"Alex transformed our acquisition pipeline in under 90 days."',
+          body: 'Before working together, our paid social spend was plateauing. Alex rebuilt our entire funnel, launched targeted creative testing, and cut our customer acquisition cost by 42% while doubling qualified demos.',
+          name: 'Elena Vance',
+          role: 'VP of Growth, Kinetix Cloud',
+          avatar: createAvatarSvg('#d9f99d', '#1f2937', '#e5a987')
+        },
+        {
+          quote: '"Our email channel went from an afterthought to 34% of revenue."',
+          body: 'The automated lifecycle flows Alex architected paid for the entire engagement within three weeks. Every touchpoint feels tailored, strategic, and backed by crystal-clear analytics.',
+          name: 'Marcus Sterling',
+          role: 'Founder & CEO, Northstar Commerce',
+          avatar: createAvatarSvg('#e5e7eb', '#111827', '#c68663')
+        },
+        {
+          quote: '"Sharp strategic thinking paired with relentless execution."',
+          body: 'Alex seamlessly aligned our product marketing, paid acquisition, and launch messaging for our European expansion. We hit our Q2 merchant onboarding target six weeks ahead of schedule.',
+          name: 'Sophia Lindqvist',
+          role: 'Chief Marketing Officer, AetherPay',
+          avatar: createAvatarSvg('#fef08a', '#78350f', '#f1c2a3')
+        }
+      ];
+
+      let currentSlide = 0;
+      const contentWrap = document.getElementById('testimonialContent');
+      const quoteEl = document.getElementById('testimonialQuote');
+      const bodyEl = document.getElementById('testimonialBody');
+      const nameEl = document.getElementById('testimonialName');
+      const roleEl = document.getElementById('testimonialRole');
+      const avatarEl = document.getElementById('testimonialAvatar');
+      const dotsWrap = document.getElementById('carouselDots');
+
+      function renderDots() {
+        dotsWrap.innerHTML = testimonials
+          .map(
+            (_, idx) =>
+              `<button type="button" class="carousel-dot ${idx === currentSlide ? 'active' : ''}" aria-label="Go to testimonial ${idx + 1}" data-index="${idx}"></button>`
+          )
+          .join('');
+
+        dotsWrap.querySelectorAll('.carousel-dot').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            goToSlide(Number(dot.dataset.index));
+          });
+        });
+      }
+
+      function goToSlide(index) {
+        currentSlide = (index + testimonials.length) % testimonials.length;
+        contentWrap.classList.add('fading');
+
+        setTimeout(() => {
+          const item = testimonials[currentSlide];
+          quoteEl.textContent = item.quote;
+          bodyEl.textContent = item.body;
+          nameEl.textContent = item.name;
+          roleEl.textContent = item.role;
+          avatarEl.src = item.avatar;
+          renderDots();
+          contentWrap.classList.remove('fading');
+        }, 180);
+      }
+
+      avatarEl.src = testimonials[0].avatar;
+      renderDots();
+
+      document.getElementById('prevTestimonial').addEventListener('click', () => {
+        goToSlide(currentSlide - 1);
+      });
+
+      document.getElementById('nextTestimonial').addEventListener('click', () => {
+        goToSlide(currentSlide + 1);
+      });
+
+      /* -------------------------------------------------------------------
+         4. FAQ ACCORDION
+         ------------------------------------------------------------------- */
+      const faqItems = document.querySelectorAll('.faq-item');
+
+      faqItems.forEach((item) => {
+        const btn = item.querySelector('.faq-question');
+        const answerWrap = item.querySelector('.faq-answer-wrap');
+
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+
+          // Close all other items for clean single-open focus
+          faqItems.forEach((other) => {
+            other.classList.remove('open');
+            other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            other.querySelector('.faq-answer-wrap').style.maxHeight = null;
+          });
+
+          if (!isOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+            answerWrap.style.maxHeight = answerWrap.scrollHeight + 'px';
+          }
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         5. NAVBAR SCROLL SHADOW & MOBILE DRAWER
+         ------------------------------------------------------------------- */
+      const navbar = document.getElementById('navbar');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const navLinks = document.querySelectorAll('.nav-links .nav-link');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 16) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Highlight active section link on scroll
+      const sections = ['home', 'skills', 'works', 'testimonials', 'faq'];
+      window.addEventListener('scroll', () => {
+        const scrollPos = window.scrollY + 140;
+        sections.forEach((id) => {
+          const sec = document.getElementById(id);
+          if (!sec) return;
+          if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+            navLinks.forEach((lnk) => {
+              lnk.classList.toggle('active', lnk.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         6. CONTACT FORM VALIDATION & CONFIRMATION
+         ------------------------------------------------------------------- */
+      const contactForm = document.getElementById('contactForm');
+      const formStatus = document.getElementById('formStatus');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const subjectInput = document.getElementById('subject');
+        const messagesInput = document.getElementById('messages');
+
+        let isValid = true;
+
+        function setError(input, errorId, message) {
+          const errEl = document.getElementById(errorId);
+          if (message) {
+            input.classList.add('invalid');
+            errEl.textContent = message;
+            isValid = false;
+          } else {
+            input.classList.remove('invalid');
+            errEl.textContent = '';
+          }
+        }
+
+        // Validate Name
+        if (!nameInput.value.trim()) {
+          setError(nameInput, 'error-name', 'Please enter your name.');
+        } else {
+          setError(nameInput, 'error-name', '');
+        }
+
+        // Validate Email
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailInput.value.trim()) {
+          setError(emailInput, 'error-email', 'Please enter your email address.');
+        } else if (!emailPattern.test(emailInput.value.trim())) {
+          setError(emailInput, 'error-email', 'Please enter a valid email address.');
+        } else {
+          setError(emailInput, 'error-email', '');
+        }
+
+        // Validate Subject
+        if (!subjectInput.value.trim()) {
+          setError(subjectInput, 'error-subject', 'Please include a subject.');
+        } else {
+          setError(subjectInput, 'error-subject', '');
+        }
+
+        // Validate Message
+        if (messagesInput.value.trim().length < 10) {
+          setError(messagesInput, 'error-messages', 'Please write a message (at least 10 characters).');
+        } else {
+          setError(messagesInput, 'error-messages', '');
+        }
+
+        if (!isValid) {
+          formStatus.style.display = 'none';
+          return;
+        }
+
+        // Show confirmation feedback
+        formStatus.className = 'form-status success';
+        formStatus.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span>Thank you, ${nameInput.value.trim()}! Your message has been sent. I'll reply within 24 hours.</span>
+        `;
+        contactForm.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
