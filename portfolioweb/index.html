@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Rivera — Digital Growth & Marketing Strategist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+
+  <!-- =====================================================================
+       STYLES.CSS (Consolidated into single-file deliverable)
+       ===================================================================== -->
+
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. TOP NAVBAR
+       ===================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="Alex Rivera Home">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span>Rivera.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#skills" class="nav-link">My Skills</a>
+        <a href="#works" class="nav-link">Works</a>
+        <a href="#testimonials" class="nav-link">Testimonial</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary nav-cta">Contact</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#skills" class="nav-link">My Skills</a>
+      <a href="#works" class="nav-link">Works</a>
+      <a href="#testimonials" class="nav-link">Testimonial</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#contact" class="btn btn-primary" style="margin-top: 8px;">Contact Me</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION
+         ===================================================================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <!-- Left Column: Portrait Frame + Floating Overlays -->
+        <div class="hero-portrait-wrap">
+          <div class="hero-portrait-frame">
+            <img id="heroPortraitImg" alt="Portrait of Alex Rivera, Digital Growth Strategist" />
+          </div>
+
+          <!-- Top-left Social Icons -->
+          <div class="hero-socials">
+            <a href="#contact" class="social-pill" aria-label="Facebook" title="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="social-pill" aria-label="Instagram" title="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#contact" class="social-pill" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Top-right Available Badge -->
+          <div class="availability-badge">
+            <span class="pulse-dot"></span>
+            <span>Available for hire</span>
+          </div>
+
+          <!-- Bottom-right Dark Floating Card -->
+          <div class="hero-floating-card">
+            <p class="floating-greeting">Hello, I'm</p>
+            <p class="floating-name">Alex Rivera</p>
+            <p class="floating-role">Digital Growth &amp; Marketing Lead</p>
+            <div class="floating-reviews">
+              <span class="stars-inline" aria-label="5 out of 5 stars">
+                ★★★★★
+              </span>
+              <span>100+ Good Reviews</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Headline, Bio & CTAs -->
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span></span>
+            Performance-First Digital Strategy
+          </div>
+          <h1 class="hero-title">
+            Targeted Digital <span class="highlight">Solutions</span> to Win the Market
+          </h1>
+          <p class="hero-bio">
+            I partner with ambitious founders and growing brands to architect high-converting funnels, data-backed social campaigns, and lifecycle retention systems that turn attention into measurable revenue.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#contact" class="btn btn-primary">
+              <span>Get Started</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#works" class="btn btn-secondary">View Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. MY SKILLS AND EXPERTISE + TRUSTED BRANDS
+         ===================================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">My Skills and Expertise</h2>
+          <p class="section-subtitle">
+            Full-funnel marketing frameworks engineered to scale customer acquisition and brand authority.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Skill 1 -->
+          <article class="skill-card">
+            <div class="icon-badge">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </div>
+            <h3>Social Media</h3>
+            <p>
+              High-engagement organic storytelling and paid social acquisition across LinkedIn, Meta, and TikTok built to compound reach and qualified leads.
+            </p>
+          </article>
+
+          <!-- Skill 2 -->
+          <article class="skill-card">
+            <div class="icon-badge">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+            </div>
+            <h3>Marketing Plan</h3>
+            <p>
+              End-to-end go-to-market roadmaps, competitive positioning, and budget allocation strategies tailored to hit aggressive quarterly revenue targets.
+            </p>
+          </article>
+
+          <!-- Skill 3 -->
+          <article class="skill-card">
+            <div class="icon-badge">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <h3>Email Marketing</h3>
+            <p>
+              Automated lifecycle flows, behavioral segmentation, and high-converting newsletter ecosystems that maximize customer lifetime value.
+            </p>
+          </article>
+        </div>
+
+        <!-- Trusted Brands Bar -->
+        <div class="trusted-bar">
+          <span class="trusted-label">Trusted by brands :</span>
+          <div class="brand-logos">
+            <div class="brand-logo-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/></svg>
+              <span>Kinetix</span>
+            </div>
+            <div class="brand-logo-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 22 20 2 20"/></svg>
+              <span>Veloce Labs</span>
+            </div>
+            <div class="brand-logo-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+              <span>Northstar</span>
+            </div>
+            <div class="brand-logo-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v4H4zm0 6h10v4H4zm0 6h16v4H4z"/></svg>
+              <span>Stackline</span>
+            </div>
+            <div class="brand-logo-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span>AetherPay</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SELECTED WORKS
+         ===================================================================== -->
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Selected Works</h2>
+          <p class="section-subtitle">
+            This is a list of some of the recent projects i worked on
+          </p>
+        </div>
+
+        <div class="works-grid" id="worksGrid">
+          <!-- Cards populated cleanly via script.js with SVG artwork & modal triggers -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. TESTIMONIALS CAROUSEL
+         ===================================================================== -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="testimonial-box" aria-live="polite">
+          <div class="testimonial-stars" aria-label="5 Star Rating">
+            ★★★★★
+          </div>
+
+          <div class="testimonial-content" id="testimonialContent">
+            <h3 class="testimonial-headline" id="testimonialQuote">
+              "Alex transformed our acquisition pipeline in under 90 days."
+            </h3>
+            <p class="testimonial-copy" id="testimonialBody">
+              Before working together, our paid social spend was plateauing. Alex rebuilt our entire funnel, launched targeted creative testing, and cut our customer acquisition cost by 42% while doubling qualified demos.
+            </p>
+            <div class="testimonial-author">
+              <img class="testimonial-avatar" id="testimonialAvatar" alt="Client portrait" />
+              <div>
+                <div class="author-name" id="testimonialName">Elena Vance</div>
+                <div class="author-role" id="testimonialRole">VP of Growth, Kinetix Cloud</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="prevTestimonial" aria-label="Previous testimonial">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <button class="carousel-btn" id="nextTestimonial" aria-label="Next testimonial">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. BY THE NUMBERS
+         ===================================================================== -->
+    <section class="section" id="numbers">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">By the Numbers</h2>
+          <p class="section-subtitle">
+            Consistent execution backed by transparent metrics and long-term client partnerships.
+          </p>
+        </div>
+
+        <div class="numbers-grid">
+          <div class="number-card">
+            <div class="number-card-top">
+              <span class="stat-value">12</span>
+              <span class="stat-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </span>
+            </div>
+            <p class="stat-label">Years of Experience</p>
+          </div>
+
+          <div class="number-card">
+            <div class="number-card-top">
+              <span class="stat-value">50+</span>
+              <span class="stat-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </span>
+            </div>
+            <p class="stat-label">Project Complete</p>
+          </div>
+
+          <div class="number-card">
+            <div class="number-card-top">
+              <span class="stat-value">99%</span>
+              <span class="stat-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </span>
+            </div>
+            <p class="stat-label">Client Satisfied</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. QUESTION & ANSWER (FAQ ACCORDION)
+         ===================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Question &amp; Answer</h2>
+          <p class="section-subtitle">
+            Answers to common questions about workflow, timelines, and engagement models.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item open">
+            <button class="faq-question" aria-expanded="true">
+              <span>How do we kick off a new marketing or growth project?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-wrap" style="max-height: 220px;">
+              <p class="faq-answer">
+                Every engagement begins with a 30-minute discovery audit where we review your current analytics, funnel bottlenecks, and revenue goals. Within 48 hours, you receive a tailored 90-day roadmap with clear deliverables and KPIs.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Do you work on one-off campaigns or ongoing retainers?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-wrap">
+              <p class="faq-answer">
+                Both options are available. You can book a fixed-scope sprint (such as a product launch plan or email automation buildout) or partner on a monthly growth retainer for continuous campaign optimization and reporting.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How long does it take to see measurable results?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-wrap">
+              <p class="faq-answer">
+                Paid social and email lifecycle improvements typically produce measurable lift within the first 2 to 4 weeks, while organic positioning and full-funnel compounding gains build steadily across days 30 to 90.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What industries and company stages do you specialize in?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-wrap">
+              <p class="faq-answer">
+                I primarily work with Seed-to-Series B SaaS startups, modern D2C e-commerce brands, and B2B service firms looking to establish repeatable customer acquisition systems.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. CONTACT SECTION
+         ===================================================================== -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <!-- Left Column -->
+        <div class="contact-left">
+          <div>
+            <h2 class="contact-heading">Need Assistance?<br />Let's Do it!</h2>
+            <p class="contact-helper">
+              Have a project in mind or want to unlock your next stage of digital growth? Fill out the form and I will respond within one business day.
+            </p>
+          </div>
+
+          <div class="contact-portrait-card">
+            <div class="contact-portrait-inner">
+              <img id="contactPortraitImg" alt="Alex Rivera working on strategy" />
+              <div class="contact-portrait-tag">
+                <span class="pulse-dot"></span>
+                <span>Direct Strategy Consultation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contact Form -->
+        <div class="contact-form-card">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Name *</label>
+                <input class="form-control" type="text" id="name" name="name" placeholder="Jane Cooper" required />
+                <span class="field-error" id="error-name"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email *</label>
+                <input class="form-control" type="email" id="email" name="email" placeholder="jane@company.com" required />
+                <span class="field-error" id="error-email"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="number">Number</label>
+                <input class="form-control" type="tel" id="number" name="number" placeholder="+1 (555) 234-5678" />
+                <span class="field-error" id="error-number"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="subject">Subject *</label>
+                <input class="form-control" type="text" id="subject" name="subject" placeholder="Growth Strategy Inquiry" required />
+                <span class="field-error" id="error-subject"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="messages">Messages *</label>
+              <textarea class="form-control" id="messages" name="messages" placeholder="Tell me about your goals, timeline, and current challenges..." required></textarea>
+              <span class="field-error" id="error-messages"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <span>Send Message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <div class="form-status" id="formStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER BAR
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Alex Rivera Studio. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#skills">Skills</a>
+        <a href="#works">Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Privacy &amp; Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       PROJECT DETAIL MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img class="modal-img" id="modalImg" alt="Project preview" />
+      <span class="modal-badge" id="modalCategory">Social Media</span>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <div class="modal-meta">
+        <span><strong>Client:</strong> <span id="modalClient"></span></span>
+        <span><strong>Timeline:</strong> <span id="modalTimeline"></span></span>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-results">
+        <h4>Key Campaign Outcomes</h4>
+        <ul id="modalOutcomes"></ul>
+      </div>
+      <a href="#contact" class="btn btn-primary" id="modalCtaBtn" style="width: 100%;">Start a Similar Project</a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT.JS (Consolidated into single-file deliverable)
+       ===================================================================== -->
+
+       <script src="script.js"></script>
+ 
+</body>
+</html>
